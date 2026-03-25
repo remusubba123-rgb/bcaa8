@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BCAA Audit Finding Form</title>
+
+<style>
+body {
+    font-family: "Times New Roman", serif;
+    background: #f2f2f2;
+}
+
+/* PAGE STYLE */
+.page {
+    width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+/* TABLE STYLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+td, th {
+    border: 1px solid black;
+    padding: 5px;
+    font-size: 14px;
+}
+
+/* COLORS */
+.header-blue {
+    color: #2f5597;
+    font-size: 22px;
+}
+
+.green {
+    background: #c6e0b4;
+}
+
+.orange {
+    background: #f8cbad;
+}
+
+.grey {
+    background: #e7e6e6;
+}
+
+/* INPUT */
+input, textarea {
+    width: 100%;
+    border: none;
+    font-family: inherit;
+}
+
+textarea {
+    height: 80px;
+}
+
+/* LOCK SYSTEM */
+.locked input, .locked textarea {
+    background: #ddd;
+    pointer-events: none;
+}
+
+.block {
+    margin-bottom: 10px;
+}
+
+/* SIGNATURE */
+.signature {
+    height: 60px;
+    border: 1px dashed black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.signature img { max-height: 60px; }
+
+/* PREVIEW */
+.preview img {
+    max-width: 120px;
+    margin: 5px;
+}
+/* TAB */
+.tab { display: none; }
+
+/* BUTTON */
+button {
+    margin: 5px;
+    padding: 6px 12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Audit Finding System</h2>
+
+<!-- TAB BUTTONS -->
+<div style="text-align:center;">
+<button onclick="openTab(0)">Finding 1</button>
+<button onclick="openTab(1)">Finding 2</button>
+</div>
+
+<!-- ================= FINDING 1 ================= -->
+<div class="tab" id="tab0">
+
+<div class="page">
+
+<div class="header-blue">Audit Finding N°1</div>
+
+<!-- TOP TABLE -->
+<div class="block locked" id="b1">
+<button onclick="toggleLock('b1')">🔒</button>
+
+<table>
+<tr>
+<td>File Reference:</td>
+<td><input value="BCAA/AIR/90/03/"></td>
+<td>Finding No:</td>
+<td><input value="1"></td>
+<td>Finding Level:</td>
+<td><input value="2"></td>
+<td>Due Date:</td>
+<td><input value="04/05/2026"></td>
+</tr>
+
+<tr>
+<td>Corrective Action Plan Requested:</td>
+<td>Yes</td>
+<td><input type="checkbox" checked></td>
+<td>No</td>
+<td><input type="checkbox"></td>
+<td colspan="3"></td>
+</tr>
+
+<tr>
+<td>Area of audit:</td>
+<td colspan="7"><input value="Responsibilities"></td>
+</tr>
+
+<tr>
+<td>Non-compliance with:</td>
+<td colspan="7"><input value="BCAR-M.A.201(c)(f)"></td>
+</tr>
+
+<tr>
+<td colspan="8">
+<textarea>
+The organization cannot demonstrate full compliance...
+</textarea>
+</td>
+</tr>
+</table>
+</div>
+
+<!-- BCAA COMMENTS -->
+<div class="block locked" id="b2">
+<button onclick="toggleLock('b2')">🔒</button>
+
+<table>
+<tr class="grey">
+<td>BCAA Comments Relating to Finding</td>
+</tr>
+<tr>
+<td>
+<textarea>
+During the review of maintenance records...
+</textarea>
+</td>
+</tr>
+<tr>
+<td>
+<!-- SIGNATURE IMAGE -->
+<label>Signature:</label>
+<input type="file" accept="image/*" onchange="loadSignature(event,'sig1')">
+<div class="signature" id="sig1">Preview</div>
+
+<label>Name:</label><input type="text">
+<label>Date:</label><input type="date">
+</td></tr>
+</table>
+</div>
+
+
+<!-- CURATIVE ACTION -->
+<div class="block locked" id="b3">
+<button onclick="toggleLock('b3')">🔒</button>
+
+<table>
+<tr class="green">
+<td>Curative Action (Auditee)</td>
+</tr>
+
+<tr>
+<td><textarea></textarea></td>
+</tr>
+
+
+
+
+<tr>
+<td>
+
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig2')">
+<div class="signature" id="sig2"></div>
+</td></tr>
+</table>
+</div>
+
+<label>Name:</label><input type="text">
+<label>Date:</label><input type="date">
+</td></tr>
+</table>
+</div>
+
+<!-- ROOT CAUSE -->
+<div class="block locked" id="b4">
+<button onclick="toggleLock('b4')">🔒</button>
+
+<table>
+<tr class="green">
+<td>Root Cause Analysis (Auditee)</td>
+</tr>
+
+<tr>
+<td>
+<textarea placeholder="Enter root cause analysis..."></textarea>
+</td>
+</tr>
+
+<tr>
+<td>
+
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig3')">
+<div class="signature" id="sig3"></div>
+</td></tr>
+</table>
+</div>
+
+<br>
+<label>Name:</label><input type="text">
+<label>Date:</label><input type="date">
+</td></tr>
+</table>
+</div>
+<!-- CAP -->
+<!-- CAP -->
+<div class="block locked" id="b5">
+<button onclick="toggleLock('b5')">🔒</button>
+
+<table>
+
+<!-- HEADER ROW -->
+<tr class="green">
+<td style="width:65%;"><b>Corrective Action Plan:</b></td>
+
+<td style="width:35%; padding:0;">
+    
+    <!-- FLEX FOR PERFECT LEFT TEXT + RIGHT DATE -->
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:5px;">
+        <span><b>BCAA Request Date:</b></span>
+        <input type="date" style="width:140px;">
+    </div>
+
+</td>
+</tr>
+
+<tr>
+<td colspan="2">
+<textarea placeholder="Enter corrective action plan..."></textarea>
+</td>
+</tr>
+
+<tr>
+<td colspan="2">
+
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig4')">
+<div class="signature" id="sig4"></div>
+</td></tr>
+</table>
+</div>
+<br>
+
+<!-- NAME -->
+<label><b>Name of Post Holder:</b></label>
+<input type="text">
+
+<br><br>
+
+<!-- DATE -->
+<label><b>Response Date:</b></label>
+<input type="date">
+
+</td>
+</tr>
+
+</table>
+</div>
+<!-- Time extension request -->
+<div class="block locked" id="b6">
+<button onclick="toggleLock('b6')">🔒</button>
+
+<table>
+<tr class="orange">
+<td>Time Extension Requested (If any):</td>
+</tr>
+
+<tr>
+<td><textarea></textarea></td>
+</tr>
+
+<tr>
+<td>
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig5')">
+<div class="signature" id="sig5"></div>
+</td></tr>
+</table>
+</div>
+
+<br>
+
+<!-- NAME -->
+<label><b>Name of Post Holder:</b></label>
+<input type="text" placeholder="Enter name">
+
+<br><br>
+
+<!-- DATE -->
+<label><b>Response Date:</b></label>
+<input type="date">
+
+</td>
+</tr>
+</table>
+</div>
+
+<!-- BCAA Corrective Action Plan & Time Extension Requested Acceptance: -->
+<div class="block locked" id="b7">
+<button onclick="toggleLock('b7')">🔒</button>
+
+<table>
+<tr class="grey">
+<td>BCAA Corrective Action Plan & Time Extension Requested Acceptance:</td>
+</tr>
+
+<tr>
+<td><textarea></textarea></td>
+</tr>
+
+<tr>
+<td>
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig6')">
+<div class="signature" id="sig6"></div>
+</td></tr>
+</table>
+</div>
+
+<br>
+
+<!-- NAME -->
+<label><b>Name of Post Holder:</b></label>
+<input type="text" placeholder="Enter name">
+
+<br><br>
+
+<!-- DATE -->
+<label><b>Response Date:</b></label>
+<input type="date">
+
+</td>
+</tr>
+</table>
+</div>
+
+<!-- Corrective  and/or Preventive Action (Auditee): -->
+<div class="block locked" id="b8">
+<button onclick="toggleLock('b8')">🔒</button>
+
+<table>
+<tr class="orange">
+<td>Corrective  and/or Preventive Action (Auditee):</td>
+</tr>
+
+<tr>
+<td><textarea></textarea></td>
+</tr>
+
+<tr>
+<td>
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig7')">
+<div class="signature" id="sig7"></div>
+</td></tr>
+</table>
+</div>
+
+<br>
+
+<!-- NAME -->
+<label><b>Name of Post Holder:</b></label>
+<input type="text" placeholder="Enter name">
+
+<br><br>
+
+<!-- DATE -->
+<label><b>Response Date:</b></label>
+<input type="date">
+
+</td>
+</tr>
+</table>
+</div>
+
+<!-- Corrective Action Acceptance -->
+<div class="block locked" id="b9">
+<button onclick="toggleLock('b9')">🔒</button>
+
+<table>
+<tr class="grey">
+<td>Corrective Action Acceptance:</td>
+</tr>
+
+<tr>
+<td><textarea></textarea></td>
+</tr>
+
+<tr>
+<td>
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig8')">
+<div class="signature" id="sig8"></div>
+</td></tr>
+</table>
+</div>
+
+<br>
+
+<!-- NAME -->
+<label><b>Name of Post Holder:</b></label>
+<input type="text" placeholder="Enter name">
+
+<br><br>
+
+<!-- DATE -->
+<label><b>Response Date:</b></label>
+<input type="date">
+
+</td>
+</tr>
+</table>
+</div>
+
+<!-- BCAA Follow-up Audit and Comments: -->
+<div class="block locked" id="b10">
+<button onclick="toggleLock('b10')">🔒</button>
+
+<table>
+<tr class="grey">
+<td>BCAA Follow-up Audit and Comments:</td>
+</tr>
+
+<tr>
+<td><textarea></textarea></td>
+</tr>
+
+<tr>
+<td>
+<!-- SIGNATURE IMAGE -->
+<input type="file" onchange="loadSignature(event,'sig9')">
+<div class="signature" id="sig9"></div>
+</td></tr>
+</table>
+</div>
+
+<br>
+
+<!-- NAME -->
+<label><b>Name of Post Holder:</b></label>
+<input type="text" placeholder="Enter name">
+
+<br><br>
+
+<!-- DATE -->
+<label><b>Response Date:</b></label>
+<input type="date">
+
+</td>
+</tr>
+</table>
+</div>
+
+<!-- EVIDENCE -->
+<div class="block locked" id="b11">
+<button onclick="toggleLock('b11')">🔒</button>
+
+<table>
+<tr><td><b>Evidence</b></td></tr>
+<tr><td>
+<textarea></textarea>
+<input type="file" multiple onchange="previewFiles(event,'prev1')">
+<div id="prev1" class="preview"></div>
+</td></tr>
+</table>
+</div>
+
+<!-- ACTION EVIDENCE -->
+<div class="block locked" id="b12">
+<button onclick="toggleLock('b12')">🔒</button>
+
+<table>
+<tr><td><b>Corrective Action Evidence</b></td></tr>
+<tr><td>
+<textarea></textarea>
+<input type="file" multiple onchange="previewFiles(event,'prev2')">
+<div id="prev2" class="preview"></div>
+</td></tr>
+</table>
+</div>
+
+</div>
+</div>
+
+<!-- ================= FINDING 2 ================= -->
+<div class="tab" id="tab1">
+<div class="page">
+<h3>Audit Finding N°2</h3>
+<p>Copy same structure if needed</p>
+</div>
+</div>
+
+<!-- PASSWORD -->
+<div style="text-align:center;">
+<input type="password" id="pass">
+<button onclick="setPassword()">Set Password</button>
+<button onclick="login()">Unlock Editing</button>
+</div>
+
+<!-- PDF -->
+<div style="text-align:center;">
+<button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+
+let masterPassword = "";
+let isAuthenticated = false;
+/* TAB */
+function openTab(i){
+let tabs = document.querySelectorAll(".tab");
+tabs.forEach(t=>t.style.display="none");
+tabs[i].style.display="block";
+}
+openTab(0);
+
+/* PASSWORD */
+function setPassword(){
+    masterPassword = document.getElementById("pass").value;
+    alert("Password Set!");
+}
+function login(){
+    let entered = prompt("Enter password:");
+
+    if(entered === masterPassword){
+        isAuthenticated = true;
+        alert("Access Granted!");
+
+        document.querySelectorAll(".block").forEach(block=>{
+            if(!block.classList.contains("locked")){
+                enableInputs(block);
+            }
+        });
+
+    } else {
+        alert("Wrong password!");
+    }
+}
+
+/* LOCK */
+function toggleLock(id){
+
+    if(masterPassword === ""){
+        alert("Set password first!");
+        return;
+    }
+
+    let block = document.getElementById(id);
+    block.classList.toggle("locked");
+
+    if(isAuthenticated){
+        if(block.classList.contains("locked")){
+            disableInputs(block);
+        } else {
+            enableInputs(block);
+        }
+    }
+}
+function enableInputs(block){
+    block.querySelectorAll("input, textarea").forEach(el=>{
+        el.disabled = false;
+    });
+}
+
+function disableInputs(block){
+    block.querySelectorAll("input, textarea").forEach(el=>{
+        el.disabled = true;
+    });
+}
+
+/* SIGNATURE */
+function loadSignature(event,id){
+let file = event.target.files[0];
+if(file){
+let reader = new FileReader();
+reader.onload = function(e){
+document.getElementById(id).innerHTML =
+`<img src="${e.target.result}">`;
+}
+reader.readAsDataURL(file);
+}
+}
+
+/* PREVIEW */
+function previewFiles(event,id){
+let container = document.getElementById(id);
+container.innerHTML="";
+
+for(let file of event.target.files){
+let reader = new FileReader();
+
+reader.onload = function(e){
+let img = document.createElement("img");
+img.src = e.target.result;
+container.appendChild(img);
+}
+
+reader.readAsDataURL(file);
+}
+}
+
+/* PDF */
+function downloadPDF(){
+let element = document.querySelector(".tab:not([style*='none'])");
+
+let opt = {
+margin: 5,
+filename: 'Audit_Form.pdf',
+image: { type: 'jpeg', quality: 1 },
+html2canvas: { scale: 2 },
+jsPDF: { unit: 'mm', format: 'a4' }
+};
+
+html2pdf().set(opt).from(element).save();
+}
+window.onload = function(){
+    document.querySelectorAll(".block").forEach(block=>{
+        block.classList.add("locked");
+        disableInputs(block);
+    });
+}
+</script>
+
+</body>
+</html>
